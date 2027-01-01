@@ -114,6 +114,17 @@ import com.google.firebase.firestore.FirebaseFirestore
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        Thread.setDefaultUncaughtExceptionHandler { _, e ->
+            val sw = java.io.StringWriter()
+            e.printStackTrace(java.io.PrintWriter(sw))
+            val i = android.content.Intent(android.content.Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(android.content.Intent.EXTRA_TEXT, sw.toString())
+                addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            try { startActivity(android.content.Intent.createChooser(i, "CRASH LOG").addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (_: Exception) {}
+            android.os.Process.killProcess(android.os.Process.myPid())
+        }
         super.onCreate(savedInstanceState)
         try { com.example.data.maps.GoogleDirectionsHelper.apiKey = packageManager.getApplicationInfo(packageName, 128).metaData?.getString("com.google.android.geo.API_KEY").orEmpty() } catch (_: Exception) {}
         LocalMapCache.init(applicationContext)
