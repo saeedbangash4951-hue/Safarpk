@@ -344,7 +344,7 @@ fun AuthScreen(
         }
         Spacer(Modifier.height(38.dp))
         Image(
-            painter = painterResource(R.mipmap.ic_launcher),
+            painter = com.example.ui.components.SafePainter(R.mipmap.ic_launcher),
             contentDescription = if (strings.isUrdu) "DrivoPK لوگو" else "DrivoPK logo",
             modifier = Modifier.size(82.dp).clip(RoundedCornerShape(22.dp))
         )

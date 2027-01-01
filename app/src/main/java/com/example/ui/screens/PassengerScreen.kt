@@ -1318,7 +1318,7 @@ private fun CityToCityBanner(route: CityRoute, isUrdu: Boolean) {
             .clip(RoundedCornerShape(22.dp))
     ) {
         Image(
-            painter = painterResource(id = R.drawable.img_city_to_city_1797676213074),
+            painter = com.example.ui.components.SafePainter(R.drawable.img_city_to_city_1797676213074),
             contentDescription = stringResource(R.string.cd_city_to_city_banner),
             contentScale = ContentScale.Crop,
             modifier = Modifier.fillMaxSize()

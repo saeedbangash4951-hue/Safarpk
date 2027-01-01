@@ -2268,7 +2268,7 @@ private fun SleekVehicleCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Image(
-                        painter = painterResource(id = vehiclePhotoRes(category)),
+                        painter = com.example.ui.components.SafePainter(vehiclePhotoRes(category)),
                         contentDescription = "${category.nameEn} ${stringResource(R.string.cd_vehicle_icon)}",
                         contentScale = ContentScale.Fit,
                         modifier = Modifier
