@@ -98,7 +98,7 @@ fun DriverAvatar(
 
     if (photo == null) {
         Image(
-            painter = painterResource(id = resId),
+            painter = SafePainter(resId),
             contentDescription = stringResource(R.string.cd_driver_avatar),
             contentScale = ContentScale.Crop,
             modifier = Modifier
@@ -395,5 +395,32 @@ fun RatingChip(rating: Float, modifier: Modifier = Modifier) {
                 fontWeight = FontWeight.Bold
             )
         }
+    }
+}
+
+
+@androidx.compose.runtime.Composable
+fun SafePainter(resId: Int): androidx.compose.ui.graphics.painter.Painter {
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val isAdaptive = remember(resId) {
+        try {
+            val d = androidx.core.content.ContextCompat.getDrawable(ctx, resId)
+            d is android.graphics.drawable.AdaptiveIconDrawable
+        } catch (_: Exception) { false }
+    }
+    return if (isAdaptive) {
+        val bmp = remember(resId) {
+            val d = androidx.core.content.ContextCompat.getDrawable(ctx, resId)!!
+            val w = if (d.intrinsicWidth > 0) d.intrinsicWidth else 128
+            val h = if (d.intrinsicHeight > 0) d.intrinsicHeight else 128
+            val b = android.graphics.Bitmap.createBitmap(w, h, android.graphics.Bitmap.Config.ARGB_8888)
+            val c = android.graphics.Canvas(b)
+            d.setBounds(0, 0, w, h)
+            d.draw(c)
+            androidx.compose.ui.graphics.asImageBitmap(b)
+        }
+        androidx.compose.ui.graphics.painter.BitmapPainter(bmp)
+    } else {
+        androidx.compose.ui.res.painterResource(id = resId)
     }
 }

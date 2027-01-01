@@ -137,7 +137,7 @@ fun VehicleIllustration(
     ) {
         // Offline-safe local bundled resource (zero network dependency on weak 3G/4G)
         Image(
-            painter = painterResource(id = vehiclePhotoRes(category)),
+            painter = SafePainter(vehiclePhotoRes(category)),
             contentDescription = "${category.nameEn} ${stringResource(R.string.cd_vehicle_icon)}",
             contentScale = contentScale,
             modifier = Modifier
