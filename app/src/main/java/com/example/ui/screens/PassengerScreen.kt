@@ -474,7 +474,7 @@ fun PassengerScreen(
         strings = strings,
         draft = draft,
         onlineDriversCount = realOnlineDriversInCat,
-        hasActiveRide = activeRide != null,
+        hasActiveRide = activeRide != null || sessionRideId != null,
         isSearchingDrivers = activeRide?.status == RideStatus.OPEN.name,
         isAccountSuspended = isAccountSuspended,
         isLocatingGps = isLocatingGps,

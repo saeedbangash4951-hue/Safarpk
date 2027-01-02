@@ -848,7 +848,7 @@ fun InDrivePassengerBookingHome(
                     // Map Pick Confirmation Card (when user tapped "Select on map")
                     if (mapPickMode != null) {
                         item {
-                            Column(verticalArrangement = Arrangement.spacedBy(18.dp)) {
+                            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                                 Text(
                                     text = if (mapPickMode == "TO") {
                                         if (strings.isUrdu) "اپنا ڈراپ آف پوائنٹ کنفرم کریں" else "Confirm your drop-off point"
@@ -868,7 +868,7 @@ fun InDrivePassengerBookingHome(
                                     color = MaterialTheme.colorScheme.onSurfaceVariant
                                 )
                                 Row(
-                                    horizontalArrangement = Arrangement.spacedBy(18.dp),
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     if (mapPickMode == "FROM") {
@@ -939,7 +939,7 @@ fun InDrivePassengerBookingHome(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .padding(horizontal = 2.dp, vertical = 18.dp),
-                                verticalArrangement = Arrangement.spacedBy(18.dp)
+                                verticalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Row(
                                     modifier = Modifier.fillMaxWidth(),
@@ -1315,7 +1315,7 @@ fun InDrivePassengerBookingHome(
                                     ),
                                     modifier = Modifier
                                         .fillMaxWidth()
-                                        .height(56.dp)
+                                        .height(46.dp)
                                         .testTag("request_ride_button")
                                 ) {
                                     Text(
@@ -1460,7 +1460,7 @@ fun InDrivePassengerBookingHome(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(18.dp)
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 INDRIVE_CARD_ORDER.forEach { category ->
                                     val isSelected = if (category == VehicleCategory.CITY_TO_CITY) {
@@ -1527,7 +1527,7 @@ fun InDrivePassengerBookingHome(
                                         .fillMaxSize()
                                         .padding(horizontal = 16.dp),
                                     verticalAlignment = Alignment.CenterVertically,
-                                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     Box(
                                         modifier = Modifier
@@ -1655,7 +1655,7 @@ fun InDrivePassengerBookingHome(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 20.dp, vertical = 3.dp),
-                verticalArrangement = Arrangement.spacedBy(14.dp)
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -1664,7 +1664,7 @@ fun InDrivePassengerBookingHome(
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(18.dp)
+                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                     ) {
                         Surface(
                             shape = RoundedCornerShape(12.dp),
@@ -1706,7 +1706,7 @@ fun InDrivePassengerBookingHome(
                     ) {
                         Row(
                             verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(18.dp)
+                            horizontalArrangement = Arrangement.spacedBy(4.dp)
                         ) {
                             Surface(
                                 shape = CircleShape,
@@ -1873,7 +1873,7 @@ fun InDrivePassengerBookingHome(
                 // Language & Theme Controls
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(18.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     OutlinedButton(
                         onClick = { onToggleLanguage() },
@@ -1912,7 +1912,7 @@ fun InDrivePassengerBookingHome(
                 // Support & Legal (WhatsApp Customer Support + Privacy Policy Modal)
                 Row(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(18.dp)
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     OutlinedButton(
                         onClick = {
@@ -2061,7 +2061,7 @@ fun InDrivePassengerBookingHome(
                 modifier = Modifier
                     .fillMaxWidth()
                     .padding(horizontal = 18.dp, vertical = 18.dp),
-                verticalArrangement = Arrangement.spacedBy(18.dp)
+                verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 Text(
                     text = if (strings.isUrdu) "تمام KPK اضلاع، گاؤں اور پاکستان کے شہر" else "All KPK Districts, Villages & Pakistan",
@@ -2140,7 +2140,7 @@ fun InDrivePassengerBookingHome(
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(18.dp)
+                                horizontalArrangement = Arrangement.spacedBy(4.dp)
                             ) {
                                 Icon(
                                     imageVector = Icons.Rounded.LocationCity,
@@ -2411,7 +2411,7 @@ private fun SmartPlaceRow(
             .clickable(onClick = onClick)
             .padding(vertical = 4.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(12.dp)
+        horizontalArrangement = Arrangement.spacedBy(4.dp)
     ) {
         Surface(
             shape = CircleShape,

@@ -901,6 +901,9 @@ class SafarViewModel(
 
     // Passenger Actions
     fun requestRide() {
+        val instantId = "local_${System.currentTimeMillis()}"
+        if (_sessionRideId.value.isNullOrBlank()) { _sessionRideId.value = instantId }
+
         if (isCreatingRide) return
         val d = _draft.value
         val s = _session.value
