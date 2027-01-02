@@ -472,53 +472,6 @@ fun AuthScreen(
                         listOf(
                             AppRole.PASSENGER to (if (strings.isUrdu) "مسافر" else "Passenger"),
                             AppRole.DRIVER to (if (strings.isUrdu) "ڈرائیور" else "Driver")
-                        HorizontalDivider(Modifier.weight(1f))
-                    }
-                    Button(
-                        onClick = {
-                            isLoading = true
-                            errorMessage = null
-                            onGoogleSignInClicked(
-                                context = context,
-                                credentialManager = credentialManager,
-                                scope = scope,
-                                onAuthSuccess = {
-                                    isLoading = false
-                                    val displayName = FirebaseAuth.getInstance().currentUser?.displayName.orEmpty()
-                                    if (fullNameInput.isBlank()) fullNameInput = displayName.substringBefore(" ")
-                                    step = AuthStep.NAME
-                                },
-                                onAuthError = { message ->
-                                    isLoading = false
-                                    errorMessage = message
-                                },
-                                onAuthCancelled = {
-                                    isLoading = false
-                                }
-                            )
-                        },
-                        enabled = !isLoading,
-                        modifier = Modifier.fillMaxWidth().height(54.dp).testTag("google_signin_button"),
-                        shape = RoundedCornerShape(16.dp),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
-                            contentColor = MaterialTheme.colorScheme.onSurface
-                        )
-                    ) {
-                        Text(
-                            if (strings.isUrdu) "Google کے ساتھ جاری رکھیں" else "Continue with Google",
-                            fontWeight = FontWeight.ExtraBold,
-                            fontSize = 15.sp
-                        )
-                    }
-
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(12.dp)
-                    ) {
-                        HorizontalDivider(Modifier.weight(1f))
-                        Text(if (strings.isUrdu) "یا" else "Or", color = MaterialTheme.colorScheme.onSurfaceVariant)
-
                         ).forEach { (role, label) ->
                             val active = role == selectedRole
                             Button(
@@ -582,6 +535,51 @@ fun AuthScreen(
 
                 if (step == AuthStep.PHONE) {
                     Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(12.dp)
+                    ) {
+                        HorizontalDivider(Modifier.weight(1f))
+                        Text(if (strings.isUrdu) "یا" else "Or", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        HorizontalDivider(Modifier.weight(1f))
+                    }
+                    Button(
+                        onClick = {
+                            isLoading = true
+                            errorMessage = null
+                            onGoogleSignInClicked(
+                                context = context,
+                                credentialManager = credentialManager,
+                                scope = scope,
+                                onAuthSuccess = {
+                                    isLoading = false
+                                    val displayName = FirebaseAuth.getInstance().currentUser?.displayName.orEmpty()
+                                    if (fullNameInput.isBlank()) fullNameInput = displayName.substringBefore(" ")
+                                    step = AuthStep.NAME
+                                },
+                                onAuthError = { message ->
+                                    isLoading = false
+                                    errorMessage = message
+                                },
+                                onAuthCancelled = {
+                                    isLoading = false
+                                }
+                            )
+                        },
+                        enabled = !isLoading,
+                        modifier = Modifier.fillMaxWidth().height(54.dp).testTag("google_signin_button"),
+                        shape = RoundedCornerShape(16.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                            contentColor = MaterialTheme.colorScheme.onSurface
+                        )
+                    ) {
+                        Text(
+                            if (strings.isUrdu) "Google کے ساتھ جاری رکھیں" else "Continue with Google",
+                            fontWeight = FontWeight.ExtraBold,
+                            fontSize = 15.sp
+                        )
+                    }
                 }
             }
         }
