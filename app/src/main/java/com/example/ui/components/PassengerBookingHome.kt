@@ -772,7 +772,7 @@ fun InDrivePassengerBookingHome(
                                 color = if (selected) SafarLimeInk else MaterialTheme.colorScheme.onSurface,
                                 fontSize = 10.sp,
                                 fontWeight = FontWeight.ExtraBold,
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                             )
                         }
                     }
@@ -978,7 +978,7 @@ fun InDrivePassengerBookingHome(
                                             .testTag("fare_payment_cycle")
                                     ) {
                                         Row(
-                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+                                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(5.dp)
                                         ) {
@@ -997,7 +997,7 @@ fun InDrivePassengerBookingHome(
                                         modifier = Modifier
                                             .fillMaxWidth()
                                             .horizontalScroll(rememberScrollState()),
-                                        horizontalArrangement = Arrangement.spacedBy(7.dp)
+                                        horizontalArrangement = Arrangement.spacedBy(4.dp)
                                     ) {
                                         draft.liveRoute?.routeOptions?.forEachIndexed { index, route ->
                                             val selected = index == draft.liveRoute?.selectedRouteIndex
@@ -1190,7 +1190,7 @@ fun InDrivePassengerBookingHome(
                                         .testTag("hospital_priority_tag")
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                                     ) {
@@ -1222,7 +1222,7 @@ fun InDrivePassengerBookingHome(
                                         onClick = { onAdjustFare(-fareStep) },
                                         shape = RoundedCornerShape(12.dp),
                                         contentPadding = PaddingValues(vertical = 0.dp, horizontal = 4.dp), // horizontal = 14.dp, vertical = 18.dp),
-                                        modifier = Modifier.height(46.dp).testTag("fare_decrease_button")
+                                        modifier = Modifier.height(38.dp).testTag("fare_decrease_button")
                                     ) {
                                         Text("−$fareStep", color = SafarRed, fontWeight = FontWeight.ExtraBold)
                                     }
@@ -1242,7 +1242,7 @@ fun InDrivePassengerBookingHome(
                                         onClick = { onAdjustFare(fareStep) },
                                         shape = RoundedCornerShape(12.dp),
                                         contentPadding = PaddingValues(vertical = 0.dp, horizontal = 4.dp), // horizontal = 14.dp, vertical = 18.dp),
-                                        modifier = Modifier.height(46.dp).testTag("fare_increase_button")
+                                        modifier = Modifier.height(38.dp).testTag("fare_increase_button")
                                     ) {
                                         Text("+$fareStep", color = SafarEmeraldVibrant, fontWeight = FontWeight.ExtraBold)
                                     }
@@ -1252,7 +1252,7 @@ fun InDrivePassengerBookingHome(
                                     modifier = Modifier
                                         .fillMaxWidth()
                                         .horizontalScroll(rememberScrollState()),
-                                    horizontalArrangement = Arrangement.spacedBy(7.dp)
+                                    horizontalArrangement = Arrangement.spacedBy(4.dp)
                                 ) {
                                     listOf(
                                         Triple(if (strings.isUrdu) "کم کرایہ" else "Saver", saverFare, "saver"),
@@ -1272,7 +1272,7 @@ fun InDrivePassengerBookingHome(
                                                 color = if (draft.offeredFarePkr == amount) SafarLimeInk else MaterialTheme.colorScheme.onSurface,
                                                 fontSize = 10.sp,
                                                 fontWeight = FontWeight.Bold,
-                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp)
+                                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
                                             )
                                         }
                                     }
@@ -1352,7 +1352,7 @@ fun InDrivePassengerBookingHome(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .horizontalScroll(rememberScrollState()),
-                                horizontalArrangement = Arrangement.spacedBy(7.dp),
+                                horizontalArrangement = Arrangement.spacedBy(4.dp),
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 // Quick button to browse/search ALL KPK districts (including small villages) & Pakistan hubs
@@ -1374,7 +1374,7 @@ fun InDrivePassengerBookingHome(
                                         .testTag("all_districts_picker_button")
                                 ) {
                                     Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                                         verticalAlignment = Alignment.CenterVertically,
                                         horizontalArrangement = Arrangement.spacedBy(5.dp)
                                     ) {
@@ -1422,7 +1422,7 @@ fun InDrivePassengerBookingHome(
                                             .testTag("city_chip_${hub.id}")
                                     ) {
                                         Row(
-                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp),
+                                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(4.dp)
                                         ) {
@@ -2102,7 +2102,7 @@ fun InDrivePassengerBookingHome(
                                 color = if (active) (if (isDark) SafarLimeInk else Color.White) else MaterialTheme.colorScheme.onSurface,
                                 fontSize = 11.5.sp,
                                 fontWeight = FontWeight.Bold,
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 7.dp)
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp)
                             )
                         }
                     }
