@@ -392,7 +392,7 @@ fun InDrivePassengerBookingHome(
                 modifier = Modifier
                     .fillMaxWidth()
                     .statusBarsPadding()
-                    .padding(horizontal = 14.dp, vertical = 10.dp),
+                    .padding(horizontal = 14.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 // Top Floating Controls Row: Menu/Mode switcher (left) & quick اردو/EN + Theme pill (right)
@@ -482,7 +482,7 @@ fun InDrivePassengerBookingHome(
                                 .testTag("language_toggle_button")
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(5.dp)
                             ) {
@@ -1099,8 +1099,8 @@ fun InDrivePassengerBookingHome(
                                     Text(
                                         text = draft.scheduledAtMillis?.let {
                                             val formatted = SimpleDateFormat("EEE, d MMM • h:mm a", Locale.getDefault()).format(Date(it))
-                                            if (strings.isUrdu) "شیڈول: $formatted" else "Schedule ride • $formatted"
-                                        } ?: if (strings.isUrdu) "سفر کا وقت شیڈول کریں" else "Schedule ride",
+                                            if (strings.isUrdu) "شیڈول: $formatted" else "Schedule • $formatted"
+                                        } ?: if (strings.isUrdu) "سفر کا وقت شیڈول کریں" else "Schedule",
                                         fontWeight = FontWeight.Bold
                                     )
                                 }
@@ -1201,7 +1201,7 @@ fun InDrivePassengerBookingHome(
                                             modifier = Modifier.size(16.dp)
                                         )
                                         Text(
-                                            text = if (strings.isUrdu) "＋ ہسپتال ترجیح" else "＋ Hospital / Medical priority",
+                                            text = if (strings.isUrdu) "＋ ہسپتال ترجیح" else "＋ Medical priority",
                                             color = if (draft.hospitalPriority) Color.White else SafarRed,
                                             fontWeight = FontWeight.ExtraBold,
                                             fontSize = 11.sp
@@ -1847,7 +1847,7 @@ fun InDrivePassengerBookingHome(
                                 .testTag("role_switch_${role.name.lowercase()}")
                         ) {
                             Row(
-                                modifier = Modifier.padding(vertical = 10.dp, horizontal = 6.dp),
+                                modifier = Modifier.padding(vertical = 4.dp, horizontal = 6.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.Center
                             ) {
@@ -1878,7 +1878,7 @@ fun InDrivePassengerBookingHome(
                     OutlinedButton(
                         onClick = { onToggleLanguage() },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).height(48.dp)
+                        modifier = Modifier.weight(1f).height(40.dp)
                     ) {
                         Icon(Icons.Rounded.Language, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
@@ -1890,7 +1890,7 @@ fun InDrivePassengerBookingHome(
                     OutlinedButton(
                         onClick = { onToggleDarkTheme() },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).height(48.dp)
+                        modifier = Modifier.weight(1f).height(40.dp)
                     ) {
                         Icon(
                             imageVector = if (darkTheme) Icons.Rounded.LightMode else Icons.Rounded.DarkMode,
@@ -1920,7 +1920,7 @@ fun InDrivePassengerBookingHome(
                             openWhatsAppSupport(menuContext, strings.isUrdu)
                         },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("menu_whatsapp_support_btn")
+                        modifier = Modifier.weight(1f).height(40.dp).testTag("menu_whatsapp_support_btn")
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Chat,
@@ -1941,7 +1941,7 @@ fun InDrivePassengerBookingHome(
                             showPrivacyDialog = true
                         },
                         shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.weight(1f).height(48.dp).testTag("menu_privacy_policy_btn")
+                        modifier = Modifier.weight(1f).height(40.dp).testTag("menu_privacy_policy_btn")
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.PrivacyTip,
@@ -1965,7 +1965,7 @@ fun InDrivePassengerBookingHome(
                         onLogout()
                     },
                     shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier.fillMaxWidth().height(48.dp).testTag("logout_button")
+                    modifier = Modifier.fillMaxWidth().height(40.dp).testTag("logout_button")
                 ) {
                     Icon(
                         imageVector = Icons.AutoMirrored.Rounded.Logout,
@@ -2138,7 +2138,7 @@ fun InDrivePassengerBookingHome(
                                 .testTag("district_picker_item_${hub.id}")
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(18.dp)
                             ) {
@@ -2409,7 +2409,7 @@ private fun SmartPlaceRow(
                 } else Color.Transparent
             )
             .clickable(onClick = onClick)
-            .padding(vertical = 10.dp, horizontal = 4.dp),
+            .padding(vertical = 4.dp, horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
