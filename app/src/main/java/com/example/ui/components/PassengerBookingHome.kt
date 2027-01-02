@@ -180,7 +180,7 @@ private fun routeDurationLabel(minutes: Int, isUrdu: Boolean): String =
  * - Floating black "Pickup point: [Area] >" pill directly above a crisp central map pin
  * - Floating top-left menu/mode switcher (Passenger / Driver / Admin & اردو / English)
  * - Floating "My Location" button on the right
- * - Rounded bottom sheet with horizontal vehicle cards, "Where to & for how much?" search bar,
+ * - Rounded bottom sheet with horizontal vehicle cards, "Where to & fare?" search bar,
  *   and smart Peshawar places list with live distance (km) calculated from current pickup.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -513,7 +513,7 @@ fun InDrivePassengerBookingHome(
                             modifier = Modifier.fillMaxWidth().testTag("passenger_connection_status")
                         ) {
                             Row(
-                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(8.dp)
                             ) {
@@ -1018,7 +1018,7 @@ fun InDrivePassengerBookingHome(
                                                     color = if (selected) SafarLimeInk else MaterialTheme.colorScheme.onSurface,
                                                     fontSize = 11.sp,
                                                     fontWeight = FontWeight.ExtraBold,
-                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
+                                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 3.dp)
                                                 )
                                             }
                                         }
@@ -1120,7 +1120,7 @@ fun InDrivePassengerBookingHome(
                                         modifier = Modifier.fillMaxWidth()
                                     ) {
                                         Row(
-                                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 3.dp),
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.SpaceBetween
                                         ) {
@@ -1495,7 +1495,7 @@ fun InDrivePassengerBookingHome(
                             }
                         }
 
-                        // B. Large Rounded "Where to & for how much?" Search Bar
+                        // B. Large Rounded "Where to & fare?" Search Bar
                         item {
                             Surface(
                                 shape = RoundedCornerShape(32.dp),
@@ -1545,9 +1545,9 @@ fun InDrivePassengerBookingHome(
                                     }
                                     Text(
                                         text = if (strings.isUrdu) {
-                                            "کہاں جانا ہے اور کتنا کرایہ؟"
+                                            "کہاں جانا ہے؟"
                                         } else {
-                                            "Where to & for how much?"
+                                            "Where to & fare?"
                                         },
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.ExtraBold,
@@ -1654,7 +1654,7 @@ fun InDrivePassengerBookingHome(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
+                    .padding(horizontal = 20.dp, vertical = 3.dp),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
                 Row(
@@ -2256,7 +2256,7 @@ private fun SleekVehicleCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 7.dp, vertical = 8.dp),
+                    .padding(horizontal = 7.dp, vertical = 3.dp),
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
