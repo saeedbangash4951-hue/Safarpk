@@ -811,7 +811,7 @@ fun InDrivePassengerBookingHome(
                 LazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     contentPadding = PaddingValues(vertical = 0.dp, horizontal = 4.dp), // start = 16.dp, end = 16.dp, top = 4.dp, bottom = 18.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
                     // Suspended warning banner (fake booking protection)
                     if (isAccountSuspended) {
