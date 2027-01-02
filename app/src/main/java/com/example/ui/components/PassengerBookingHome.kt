@@ -180,7 +180,7 @@ private fun routeDurationLabel(minutes: Int, isUrdu: Boolean): String =
  * - Floating black "Pickup point: [Area] >" pill directly above a crisp central map pin
  * - Floating top-left menu/mode switcher (Passenger / Driver / Admin & اردو / English)
  * - Floating "My Location" button on the right
- * - Rounded bottom sheet with horizontal vehicle cards, "Where to & fare?" search bar,
+ * - Rounded bottom sheet with horizontal vehicle cards, "Where to & for how much?" search bar,
  *   and smart Peshawar places list with live distance (km) calculated from current pickup.
  */
 @OptIn(ExperimentalMaterial3Api::class)
@@ -1495,7 +1495,7 @@ fun InDrivePassengerBookingHome(
                             }
                         }
 
-                        // B. Large Rounded "Where to & fare?" Search Bar
+                        // B. Large Rounded "Where to & for how much?" Search Bar
                         item {
                             Surface(
                                 shape = RoundedCornerShape(32.dp),
@@ -1547,7 +1547,7 @@ fun InDrivePassengerBookingHome(
                                         text = if (strings.isUrdu) {
                                             "کہاں جانا ہے؟"
                                         } else {
-                                            "Where to & fare?"
+                                            "Where to & for how much?"
                                         },
                                         style = MaterialTheme.typography.titleMedium,
                                         fontWeight = FontWeight.ExtraBold,
@@ -2242,7 +2242,7 @@ private fun SleekVehicleCard(
         color = bgColor,
         shadowElevation = cardElevation,
         modifier = Modifier
-            .width(128.dp)
+            .width(88.dp)
             .clip(RoundedCornerShape(18.dp))
             .border(
                 width = if (isSelected) 2.2.dp else 1.dp,
