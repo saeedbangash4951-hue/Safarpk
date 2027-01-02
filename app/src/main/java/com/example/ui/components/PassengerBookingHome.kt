@@ -1373,25 +1373,7 @@ fun InDrivePassengerBookingHome(
                                         }
                                         .testTag("all_districts_picker_button")
                                 ) {
-                                    Row(
-                                        modifier = Modifier.padding(horizontal = 12.dp, vertical = 4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                        horizontalArrangement = Arrangement.spacedBy(5.dp)
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Search,
-                                            contentDescription = null,
-                                            tint = if (isDark) SafarLime else SafarEmerald,
-                                            modifier = Modifier.size(14.dp)
-                                        )
-                                        Text(
-                                            text = if (strings.isUrdu) "تمام اضلاع (${PakistanData.majorCityHubs.size})" else "All Districts (${PakistanData.majorCityHubs.size})",
-                                            color = if (isDark) SafarLime else SafarEmerald,
-                                            fontSize = 11.5.sp,
-                                            fontWeight = FontWeight.ExtraBold,
-                                            maxLines = 1
-                                        )
-                                    }
+// Compact inDrive layout: District strip removed
                                 }
                                 PakistanData.majorCityHubs.forEach { hub ->
                                     val selected = draft.activeCity.equals(hub.nameEn, ignoreCase = true)
